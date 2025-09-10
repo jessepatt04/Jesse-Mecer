@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Dashboard | HealthConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        /* Your existing CSS styles */
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">Doctor Dashboard - Welcome, <span th:text="${username}">Doctor</span></div>
+    <div>
+        <!-- Update the navigation to match your routes -->
+<nav>
+    <a th:href="@{/doctor/patients}">My Patients</a>
+    <a th:href="@{/doctor/schedule}">Schedule</a>
+    <a th:href="@{/appointments/doctor-appointments}">My Appointments</a>
+    <a th:href="@{/dashboard}">Main Dashboard</a>
+</nav>
+
+<!-- Add dynamic content if you have appointments -->
+<div class="card" th:if="${appointments != null and !appointments.empty}">
+    <h3>Your Appointments</h3>
+    <div th:each="appointment : ${appointments}">
+        <p th:text="'Patient: ' + ${appointment.patient.username}"></p>
+        <p th:text="'Time: ' + ${#temporals.format(appointment.appointmentDateTime, 'yyyy-MM-dd HH:mm')}"></p>
+    </div>
+</div>
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="btn-logout">Logout</button>
+        </form>
+    </div>
+</header>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>Today's Appointments</h3>
+        <p>No appointments scheduled today.</p>
+        <a th:href="@{/appointments/doctor-appointments}" class="btn btn-primary">View All Appointments</a>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div>
+            <a th:href="@{/doctor/patients}" class="btn btn-secondary">View Patients</a>
+            <a th:href="@{/doctor/schedule}" class="btn btn-secondary">Manage Schedule</a>
+            <a th:href="@{/profile}" class="btn btn-secondary">Update Profile</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 HealthConnect | Doctor Portal
+</footer>
+
+</body>
+</html>

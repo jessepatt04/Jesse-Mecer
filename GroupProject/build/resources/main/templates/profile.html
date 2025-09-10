@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Profile | HealthConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        /* Add your styles here */
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">HealthConnect</div>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/profile}">Profile</a>
+        <a th:href="@{/appointments}">Appointments</a>
+    </nav>
+</header>
+
+<div class="main-container">
+    <h1>Your Profile</h1>
+    <div class="profile-info">
+        <p><strong>Username:</strong> <span th:text="${#authentication.name}"></span></p>
+        <p><strong>Role:</strong> 
+            <span th:each="authority : ${#authentication.authorities}" th:text="${authority.authority}"></span>
+        </p>
+    </div>
+    <a th:href="@{/dashboard}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<footer>
+    &copy; 2025 HealthConnect | Built by Group 4
+</footer>
+
+</body>
+</html>

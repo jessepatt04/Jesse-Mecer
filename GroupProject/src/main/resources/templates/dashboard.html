@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>HealthConnect | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        /* Your existing CSS styles */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        /* ... keep all your existing styles ... */
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">HealthConnect</div>
+    <!-- Change the navigation links to use your controller methods -->
+<nav>
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/profile}">Profile</a>
+    <a th:href="@{/appointments}">Appointments</a>
+    <!-- Show doctor portal link only for doctors -->
+    <span th:if="${isDoctor}">
+        <a th:href="@{/doctor-dashboard}">Doctor Portal</a>
+    </span>
+</nav>
+</header>
+
+<div class="main-container">
+    <h1>Welcome, <span th:text="${#authentication.name}">User</span>!</h1>
+    <p>You are successfully logged in. From here, you can access your dashboard, view your profile, and manage your appointments.</p>
+    
+    <!-- Show different content based on role -->
+    <div th:if="${#authentication.getAuthorities().?[authority == 'ROLE_DOCTOR'].size() > 0}">
+        <p>You are logged in as a <strong>Doctor</strong>. <a th:href="@{/doctorsite}">Go to Doctor Portal</a></p>
+    </div>
+    
+    <div th:if="${#authentication.getAuthorities().?[authority == 'ROLE_PATIENT'].size() > 0}">
+        <p>You are logged in as a <strong>Patient</strong>. <a th:href="@{/website}">View Patient Dashboard</a></p>
+    </div>
+    
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn-logout">Logout</button>
+    </form>
+</div>
+
+<footer>
+    &copy; 2025 HealthConnect | Built by Group 4
+</footer>
+
+</body>
+</html>

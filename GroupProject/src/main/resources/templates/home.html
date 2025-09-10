@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MediBook - Your Healthcare Partner</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --primary-color: #2563eb;
+                --secondary-color: #1e40af;
+                --accent-color: #3b82f6;
+                --success-color: #10b981;
+                --warning-color: #f59e0b;
+                --danger-color: #ef4444;
+                --dark-color: #1f2937;
+                --light-color: #f8fafc;
+                --text-color: #374151;
+                --border-color: #e5e7eb;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                line-height: 1.6;
+                color: var(--text-color);
+                background-color: var(--light-color);
+            }
+
+            .handwritten {
+                font-family: 'Dancing Script', cursive;
+            }
+
+            .navbar {
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                padding: 1rem 0;
+            }
+
+            .navbar-brand {
+                font-weight: 700;
+                font-size: 1.5rem;
+                color: white !important;
+            }
+
+            .navbar-nav .nav-link {
+                color: rgba(255,255,255,0.9) !important;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                margin: 0 0.5rem;
+            }
+
+            .navbar-nav .nav-link:hover {
+                color: white !important;
+                transform: translateY(-2px);
+            }
+
+            .hero-section {
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                color: white;
+                padding: 4rem 0;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+                opacity: 0.3;
+            }
+
+            .card {
+                border: none;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                border: none;
+                border-radius: 25px;
+                padding: 0.75rem 2rem;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            }
+
+            .btn-success {
+                background: linear-gradient(135deg, var(--success-color), #059669);
+                border: none;
+                border-radius: 25px;
+                padding: 0.75rem 2rem;
+                font-weight: 600;
+            }
+
+            .btn-warning {
+                background: linear-gradient(135deg, var(--warning-color), #d97706);
+                border: none;
+                border-radius: 25px;
+                padding: 0.75rem 2rem;
+                font-weight: 600;
+            }
+
+            .btn-danger {
+                background: linear-gradient(135deg, var(--danger-color), #dc2626);
+                border: none;
+                border-radius: 25px;
+                padding: 0.75rem 2rem;
+                font-weight: 600;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                font-weight: 700;
+                text-align: center;
+                margin-bottom: 3rem;
+                color: var(--dark-color);
+            }
+
+            .section-subtitle {
+                font-size: 1.2rem;
+                color: var(--text-color);
+                text-align: center;
+                margin-bottom: 4rem;
+            }
+
+            .feature-icon {
+                font-size: 3rem;
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+            }
+
+            .footer {
+                background: var(--dark-color);
+                color: white;
+                padding: 3rem 0 1rem;
+            }
+
+            .footer h5 {
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+            }
+
+            .footer a {
+                color: rgba(255,255,255,0.8);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            .footer a:hover {
+                color: white;
+            }
+
+            .social-links a {
+                display: inline-block;
+                width: 40px;
+                height: 40px;
+                background: var(--primary-color);
+                color: white;
+                text-align: center;
+                line-height: 40px;
+                border-radius: 50%;
+                margin: 0 0.5rem;
+                transition: all 0.3s ease;
+            }
+
+            .social-links a:hover {
+                background: var(--secondary-color);
+                transform: translateY(-3px);
+            }
+
+            .alert {
+                border-radius: 10px;
+                border: none;
+            }
+
+            .form-control {
+                border-radius: 10px;
+                border: 2px solid var(--border-color);
+                padding: 0.75rem 1rem;
+                transition: all 0.3s ease;
+            }
+
+            .form-control:focus {
+                border-color: var(--primary-color);
+                box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+            }
+
+            .table {
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            .table th {
+                background: var(--primary-color);
+                color: white;
+                border: none;
+            }
+
+            .badge {
+                border-radius: 20px;
+                padding: 0.5rem 1rem;
+            }
+
+            .loading {
+                display: none;
+            }
+
+            .loading.show {
+                display: block;
+            }
+
+            @media (max-width: 768px) {
+                .section-title {
+                    font-size: 2rem;
+                }
+
+                .hero-section {
+                    padding: 2rem 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container">
+                    <a class="navbar-brand d-flex align-items-center" href="#">
+                        <span class="fw-bold">MediBook</span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="fas fa-building me-1"></i>Hospitals</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="fas fa-user-md me-1"></i>Doctors</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="fas fa-cogs me-1"></i>Services</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i>About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#"><i class="fas fa-envelope me-1"></i>Contact</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/login"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/signup"><i class="fas fa-user-plus me-1"></i>Register</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 class="display-4 fw-bold mb-4">
+                                Your Health, Our Priority
+                            </h1>
+                            <p class="lead mb-4">
+                                Connect with the best doctors and hospitals. Book appointments instantly,
+                                and manage your healthcare journey with ease.
+                            </p>
+                            <div class="d-flex gap-3">
+                                <a href="/signup" class="btn btn-light btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>Get Started
+                                </a>
+                                <a href="#" class="btn btn-outline-light btn-lg">
+                                    <i class="fas fa-search me-2"></i>Find Doctors
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img th:src="@{/images/IMG-20250905-WA0000.jpg}" alt="Modern Hospital" 
+                                 class="img-fluid rounded-3 shadow-lg" 
+                                 style="max-width: 500px;"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="section-title">Why Choose MediBook?</h2>
+                    <p class="section-subtitle">We're revolutionizing healthcare by making it more accessible, efficient, and patient-centered.</p>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h4>Easy Booking</h4>
+                                <p>Book appointments with your preferred doctor in just a few clicks. No more waiting in long queues.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <h4>Doctor Search</h4>
+                                <p>Find the right doctor based on your needs, location, and preferences with our comprehensive search.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h4>Expert Doctors</h4>
+                                <p>Connect with qualified and experienced doctors across various specializations and locations.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                                <h4>Multiple Hospitals</h4>
+                                <p>Choose from a network of trusted hospitals and medical facilities in your area.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4>Secure & Private</h4>
+                                <p>Your health information is protected with the highest security standards and privacy protocols.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock customer support to assist you with any questions or concerns.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="py-5" style="background: linear-gradient(135deg, #f8fafc, #e2e8f0);">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <i class="fas fa-hospital-alt" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            </div>
+                            <h3 class="fw-bold">50+</h3>
+                            <p class="text-muted">Partner Hospitals</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <i class="fas fa-user-md" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            </div>
+                            <h3 class="fw-bold">200+</h3>
+                            <p class="text-muted">Expert Doctors</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <i class="fas fa-users" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            </div>
+                            <h3 class="fw-bold">10,000+</h3>
+                            <p class="text-muted">Happy Patients</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mb-3">
+                                <i class="fas fa-calendar-check" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            </div>
+                            <h3 class="fw-bold">25,000+</h3>
+                            <p class="text-muted">Appointments Booked</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Hospitals -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="section-title">Featured Hospitals</h2>
+                    <p class="section-subtitle">Partner with the best healthcare facilities in your area</p>
+
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">City General Hospital</h5>
+                                    <p class="card-text text-muted">New York, NY</p>
+                                    <p class="card-text">A state-of-the-art medical facility providing comprehensive healthcare services with cutting-edge technology.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Active</span>
+                                        <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Community Medical Center</h5>
+                                    <p class="card-text text-muted">Chicago, IL</p>
+                                    <p class="card-text">Serving the community for over 30 years with compassionate care and a wide range of medical specialties.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Active</span>
+                                        <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">University Teaching Hospital</h5>
+                                    <p class="card-text text-muted">Boston, MA</p>
+                                    <p class="card-text">A leading academic medical center combining patient care, research, and medical education excellence.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Active</span>
+                                        <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Doctors -->
+            <section class="py-5" style="background: linear-gradient(135deg, #f8fafc, #e2e8f0);">
+                <div class="container">
+                    <h2 class="section-title">Meet Our Doctors</h2>
+                    <p class="section-subtitle">Experienced healthcare professionals ready to serve you</p>
+
+                    <div class="row g-4">
+                        <div th:each="doctor : ${doctors}" class="col-md-6 col-lg-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="'Dr. ' + ${doctor.fullName}">Doctor Name</h5>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        <span th:text="${doctor.user != null ? doctor.user.email : 'Email not available'}">
+                                            doctor@example.com
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-5">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 text-center">
+                            <h2 class="mb-4">Ready to Start Your Healthcare Journey?</h2>
+                            <p class="lead mb-4">
+                                Join thousands of patients who trust MediBook for their healthcare needs.
+                                Get started today and experience the future of healthcare.
+                            </p>
+                            <div class="d-flex gap-3 justify-content-center">
+                                <a href="/signup" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </a>
+                                <a href="#" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-search me-2"></i>Find Doctors
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="py-5" style="background: linear-gradient(135deg, #f8fafc, #e2e8f0);">
+                <div class="container">
+                    <h2 class="section-title">What Our Patients Say</h2>
+                    <p class="section-subtitle">Real experiences from our satisfied patients</p>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                    </div>
+                                    <p class="card-text handwritten" style="font-size: 1.1rem;">
+                                        "MediBook made booking my appointment so easy! I found the perfect doctor for my needs quickly and efficiently."
+                                    </p>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-user-circle me-2" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                        <div>
+                                            <h6 class="mb-0">Sarah Johnson</h6>
+                                            <small class="text-muted">Patient</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                    </div>
+                                    <p class="card-text handwritten" style="font-size: 1.1rem;">
+                                        "The convenience of booking appointments online and getting reminders has transformed my healthcare experience."
+                                    </p>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-user-circle me-2" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                        <div>
+                                            <h6 class="mb-0">Michael Chen</h6>
+                                            <small class="text-muted">Patient</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                        <i class="fas fa-star text-warning"></i>
+                                    </div>
+                                    <p class="card-text handwritten" style="font-size: 1.1rem;">
+                                        "As a busy professional, I love how I can book appointments at my convenience. The platform is intuitive and reliable."
+                                    </p>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-user-circle me-2" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                        <div>
+                                            <h6 class="mb-0">Emily Rodriguez</h6>
+                                            <small class="text-muted">Patient</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer mt-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5><i class="fas fa-hospital-alt me-2"></i>MediBook</h5>
+                        <p>Your trusted partner in healthcare. We connect patients with the best doctors and hospitals, making healthcare accessible and efficient.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">Hospitals</a></li>
+                            <li><a href="#">Doctors</a></li>
+                            <li><a href="#">Find Doctors</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-2">
+                        <h5>Services</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#">Appointment Booking</a></li>
+                            <li><a href="#">Doctor Consultation</a></li>
+                            <li><a href="#">Emergency Care</a></li>
+                            <li><a href="#">Health Records</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Contact Info</h5>
+                        <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope me-2"></i>info@medibook.com</p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>123 Healthcare Ave, Medical City, MC 12345</p>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; 2025 MediBook. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a href="#">Privacy Policy</a> | 
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            // Global JavaScript functions
+            function showLoading() {
+                document.querySelector('.loading').classList.add('show');
+            }
+
+            function hideLoading() {
+                document.querySelector('.loading').classList.remove('show');
+            }
+
+            function showAlert(message, type = 'success') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.querySelector('main').insertBefore(alertDiv, document.querySelector('main').firstChild);
+
+                setTimeout(() => {
+                    alertDiv.remove();
+                }, 5000);
+            }
+
+            // Auto-hide alerts after 5 seconds
+            document.addEventListener('DOMContentLoaded', function () {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(alert => {
+                    setTimeout(() => {
+                        alert.remove();
+                    }, 5000);
+                });
+            });
+        </script>
+    </body>
+</html>
